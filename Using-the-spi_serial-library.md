@@ -69,4 +69,4 @@ First data transmission:
     0x01        |      0x44     |  data
     0x02        |      0x55     |  data
     0x03        |      0x66     |  data
-    don't care  |      0x77     |  data, Note that the host must issue max(host_data_len, cc1110_data_len) SPI transaction
+    don't care  |      0x77     |  data, Note that the host must issue max(host_data_len, cc1110_data_len) SPI transactions
