@@ -63,12 +63,12 @@ The CC1110 currently has data 0x44,0x55,0x66,0x77 to send to the host.
 
 First data transmission:
 
-Edison TX   |   CC1110 TX   |  Explanation
-  0x99      |   don't care  |  Start of SPI transaction
-  0x03      |      0x04     |  data length
-  0x01      |      0x44     |  data
-  0x02      |      0x55     |  data
-  0x03      |      0x66     |  data
-  0x99      |   don't care  | Start of SPI transaction (host see from data length above that CC1110 has more data)
-  0x00      |      0x01     |  data length
-don't care  |      0x77     |  data 
+    Edison TX   |   CC1110 TX   |  Explanation
+    0x99        |   don't care  |  Start of SPI transaction
+    0x03        |      0x04     |  data length
+    0x01        |      0x44     |  data
+    0x02        |      0x55     |  data
+    0x03        |      0x66     |  data
+    0x99        |   don't care  | Start of SPI transaction (host see from data length above that CC1110 has more data)
+    0x00        |      0x01     |  data length
+    don't care  |      0x77     |  data 
