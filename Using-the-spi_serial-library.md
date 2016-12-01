@@ -53,7 +53,7 @@ When the Edison wants to perform a SPI transaction, it will first send a 0x99 ch
 
 On the CC1110 side, it awaits a 0x99 reception, the sends the amount of data is has to send. Finally, it sends data until it has no data left.
 
-Because the Edison controls the SPI communications, it is possible for it to request less than or more than the amount of data that the CC1110 has to send. If it requests less, then the CC1110 will just wait for the next transaction to send the remaining data. If it requests more, then the CC1110 will send garbage after the good data. It is the responsibility of the Edison and host app to ensure that SPI transaction happen often enough that data isn't dropped from the queue on the CC11110. It is also the responsibility of the Edison and host app to ensure that good data is properly separated from garbage bytes.
+Because the Edison controls the SPI communications, it is possible for it to request less than or more than the amount of data that the CC1110 has to send. The host must not request less than the CC1110 data has. If the host has less data to send then the CC1110 data has to send, then the host must issue enough transactions to fully read the CC1110 buffer. If the host has more data to send than the CC1110 does, then the CC1110 will send garbage after the good data. It is the responsibility of the Edison and host app to ensure that SPI transaction happen often enough that data isn't dropped from the queue on the CC11110. It is also the responsibility of the Edison and host app to ensure that good data is properly separated from garbage bytes.
 
 ### Example transaction
 
@@ -69,6 +69,4 @@ First data transmission:
     0x01        |      0x44     |  data
     0x02        |      0x55     |  data
     0x03        |      0x66     |  data
-    0x99        |   don't care  | Start of SPI transaction (host see from data length above that CC1110 has more data)
-    0x00        |      0x01     |  data length
-    don't care  |      0x77     |  data 
+    don't care  |      0x77     |  data, Note that the host must issue max(host_data_len, cc1110_data_len) SPI transaction
